@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invito 18 Antonio Pasquale</title>
+<meta name="claude:search" content="Invito digitale per una festa di 18 anni. Una busta nera con sigillo dorato si apre con un tocco, parte una pioggia di coriandoli e appare la card con data, ora e luogo. Ci sono pulsanti per la musica, le indicazioni stradali e la conferma della presenza via WhatsApp. Stile elegante nero, avorio e oro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: una busta verticale centrata; il sigillo la apre, la card sale sopra. Palette unica nero / avorio / oro. */
+:root{
+  --ink:#0d0c0b;
+  --ivory:#f6efe1;
+  --paper:#fbf7ee;
+  --gold:#a8782a;
+  --gold-hi:#d9ad57;
+  --line:rgba(168,120,42,.45);
+  --display:"Cinzel","Times New Roman",serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  background:radial-gradient(120% 80% at 50% 0%,#fbf6ea 0%,var(--ivory) 55%,#eadfc8 100%);
+  color:var(--ink);font-family:var(--sans);
+  padding:max(14px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.kicker{font:500 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:#6d6657;text-align:center;min-height:11px;margin-top:6px}
+.stage{
+  --w:min(92vw,400px);
+  width:var(--w);aspect-ratio:5/8.3;position:relative;container-type:inline-size;
+}
+.env-back,.env-front{position:absolute;inset:0}
+.env-back{background:linear-gradient(180deg,#1a1816,#080807);box-shadow:0 18px 40px rgba(40,28,8,.28)}
+.env-front{
+  background:linear-gradient(180deg,#14120f 0%,#000 100%);z-index:2;
+  clip-path:polygon(0 0,0 100%,100% 100%,100% 0,50% 64%);
+  transition:opacity .6s ease .35s;
+}
+.flap{
+  position:absolute;left:0;right:0;top:0;height:100%;z-index:1;
+  background:linear-gradient(180deg,#fffaf0,var(--ivory));
+  clip-path:polygon(0 0,100% 0,50% 64%);
+}
+.big18{
+  position:absolute;left:0;right:0;top:25%;z-index:3;text-align:center;
+  font:italic 600 34cqw/1 var(--serif);
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,#6e4b14);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 2px rgba(80,50,10,.25));
+  transition:opacity .5s ease;
+}
+.seal{
+  position:absolute;z-index:4;left:50%;top:64%;width:30cqw;height:30cqw;translate:-50% -62%;
+  border:0;border-radius:50%;cursor:pointer;color:#fff7e0;
+  background:radial-gradient(circle at 35% 30%,#e8c274,var(--gold) 55%,#6e4b14);
+  box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 0 3cqw rgba(0,0,0,.06),inset 0 2px 4px rgba(255,255,255,.4);
+  display:grid;place-content:center;gap:1px;text-align:center;
+  animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s,scale .4s;
+}
+.seal::before{content:"";position:absolute;inset:4cqw;border-radius:50%;border:1px solid rgba(255,244,214,.55)}
+.seal b{font:600 9.5cqw/1 var(--display)}
+.seal small{font:500 3.2cqw/1 var(--sans);letter-spacing:.2em}
+.seal:focus-visible,.btn:focus-visible,.field:focus-visible,.choice:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.07}}
+
+.card{
+  position:absolute;z-index:3;inset:2.5% 4%;
+  background:linear-gradient(180deg,var(--paper),#f3ead6);
+  border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-2.6cqw;
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3.2cqw;
+  padding:6cqw 7cqw;
+  opacity:0;pointer-events:none;translate:0 28%;
+}
+.card .n18{font:italic 600 19cqw/.9 var(--serif);color:var(--gold)}
+.card h1{font:500 9.6cqw/1.12 var(--display);letter-spacing:.1em;text-transform:uppercase;text-wrap:balance}
+.card .lead{font:italic 400 5.4cqw/1.3 var(--serif);color:#3d372c;text-wrap:balance;max-width:30ch}
+.card .rule{width:14cqw;height:1px;background:var(--gold)}
+.card .date{font:500 6.4cqw/1 var(--display);letter-spacing:.1em}
+.card .time{font:500 3.8cqw/1 var(--sans);letter-spacing:.3em;color:#5d5648}
+.card .place{font:500 8cqw/1 var(--display);letter-spacing:.08em;margin-top:1cqw}
+.card .town{font:500 3.4cqw/1 var(--sans);letter-spacing:.34em;color:#8a6a2e}
+.card .addr{font:400 3.9cqw/1.2 var(--sans);color:#4b4538}
+.card .wait{font:500 3.4cqw/1 var(--sans);letter-spacing:.3em;color:#8a8372;margin-top:1.5cqw}
+
+.stage.open .flap,.stage.open .big18,.stage.open .seal{opacity:0;pointer-events:none}
+.stage.open .env-front{opacity:.0}
+.stage.open .card{opacity:1;translate:0 0;pointer-events:auto;transition:opacity .7s ease .15s,translate 1.1s cubic-bezier(.2,.8,.2,1) .15s}
+.stage.open{transition:none}
+
+.status{font:italic 400 15px/1 var(--serif);color:#5d5648;min-height:15px}
+.actions{width:var(--w,100%);width:min(92vw,400px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{
+  font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;text-align:center;
+  padding:15px 12px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;min-height:46px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s;
+}
+.btn:hover{background:rgba(168,120,42,.12)}
+.btn.solid{background:var(--gold);color:#fff8e6}
+.btn.solid:hover{background:#8f6420}
+.btn.wide{grid-column:1/-1}
+.note{font:400 12.5px/1.5 var(--sans);color:#6d6657;text-align:center;max-width:36ch;text-wrap:balance}
+
+.voice{width:min(92vw,400px);border:1px solid var(--line);background:rgba(255,252,244,.7);padding:14px 16px;display:none;flex-direction:column;gap:8px}
+.voice.on{display:flex}
+.voice h2{font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#6d6657}
+.voice audio{width:100%;height:40px}
+
+dialog{
+  border:1px solid var(--gold);background:var(--paper);color:var(--ink);padding:24px 20px 20px;
+  width:min(92vw,400px);box-shadow:0 30px 60px rgba(0,0,0,.4);
+}
+dialog::backdrop{background:rgba(13,12,11,.6)}
+dialog h2{font:500 22px/1.2 var(--display);letter-spacing:.06em;margin-bottom:4px;text-align:center}
+dialog p.sub{font:italic 400 17px/1.3 var(--serif);color:#4b4538;text-align:center;margin-bottom:16px}
+.row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.row label,.row legend{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6d6657}
+.field{font:400 16px/1.2 var(--sans);padding:12px;border:1px solid #cdbf9f;background:#fff;color:var(--ink);width:100%}
+.choices{display:flex;gap:8px}
+.choice{flex:1;font:500 13px/1.2 var(--sans);padding:12px 6px;border:1px solid #cdbf9f;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.choice[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dlg-actions{display:flex;gap:10px}
+.dlg-actions .btn{flex:1}
+.err{color:#9b2c2c;font-size:13px;min-height:16px;margin-bottom:8px}
+fieldset{border:0;padding:0}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}.stage.open .card{transition:opacity .3s}}
+</style>
+</head>
+<body>
+
+<p class="kicker" id="kicker">Un invito speciale</p>
+
+<div class="stage" id="stage">
+  <div class="env-back"></div>
+  <div class="flap"></div>
+  <div class="big18" aria-hidden="true">18</div>
+  <div class="env-front"></div>
+  <button class="seal" id="seal" type="button" aria-label="Apri l'invito"><b>18</b><small>APRI</small></button>
+
+  <article class="card" id="card" aria-live="polite">
+    <div class="n18">18</div>
+    <h1>Antonio<br>Pasquale</h1>
+    <p class="lead">Un traguardo importante merita di essere festeggiato insieme.</p>
+    <div class="rule"></div>
+    <div class="date">29 Gennaio 2027</div>
+    <div class="time">ORE 20:00</div>
+    <div class="place">Villa Andrea</div>
+    <div class="town">FRIGNANO</div>
+    <div class="addr">Via Giovanni De Marco, 9</div>
+    <div class="wait">TI ASPETTO!</div>
+  </article>
+</div>
+
+<p class="status" id="status">Tocca il sigillo per aprire l'invito</p>
+
+<div class="actions">
+  <button class="btn solid" id="musicBtn" type="button">&#9835; Attiva musica</button>
+  <a class="btn" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Villa+Andrea+Via+Giovanni+De+Marco+9+Frignano">Indicazioni</a>
+  <button class="btn wide" id="rsvpBtn" type="button">Conferma presenza</button>
+</div>
+
+<section class="voice" id="voice" aria-label="Messaggio vocale">
+  <h2>Un messaggio per te</h2>
+  <audio id="voiceAudio" controls preload="none"></audio>
+</section>
+
+<p class="note">La musica parte solo quando la attivi. Per confermare, il pulsante apre WhatsApp con un messaggio già pronto da inviare.</p>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form method="dialog" id="form" novalidate>
+    <h2 id="dlgTitle">Conferma presenza</h2>
+    <p class="sub">Dimmi se ci sei, ci tengo.</p>
+    <div class="row">
+      <label for="name">Il tuo nome</label>
+      <input class="field" id="name" type="text" autocomplete="name" placeholder="Nome e cognome">
+    </div>
+    <fieldset class="row">
+      <legend>Ci sarai?</legend>
+      <div class="choices">
+        <button class="choice" type="button" data-v="yes" aria-pressed="true">Ci sarò</button>
+        <button class="choice" type="button" data-v="no" aria-pressed="false">Non posso</button>
+      </div>
+    </fieldset>
+    <div class="row" id="guestsRow">
+      <label for="guests">Quante persone (te compreso)</label>
+      <select class="field" id="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    </div>
+    <div class="row" id="allergyRow">
+      <label for="allergy">Intolleranze o allergie</label>
+      <input class="field" id="allergy" type="text" placeholder="Nessuna, oppure scrivile qui">
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="cancel">Annulla</button>
+      <a class="btn solid" id="send" href="#">Invia su WhatsApp</a>
+    </div>
+  </form>
+</dialog>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+/* ---- Impostazioni da personalizzare ---- */
+const CONFIG = {
+  // Numero WhatsApp di chi riceve le conferme, solo cifre con prefisso, es. "393331234567". Vuoto = l'ospite sceglie il contatto.
+  whatsapp: "393496491033",
+  // Musica di sottofondo: percorso o data URI di un file mp3. Vuoto = melodia semplice generata dal browser.
+  musicSrc: "",
+  // Messaggio vocale sotto l'invito: percorso o data URI di un file mp3. Vuoto = nascosto.
+  voiceSrc: "",
+  event: "Compleanno di Antonio, 18 anni, 29 gennaio 2027 alle 20:00 a Villa Andrea, Frignano"
+};
+
+const $ = id => document.getElementById(id);
+const stage = $("stage"), seal = $("seal");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- Coriandoli e fuochi ---- */
+const cv = $("fx"), ctx = cv.getContext("2d");
+let parts = [], raf = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+function size(){ cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; }
+addEventListener("resize", size); size();
+const COLORS = ["#ff4d6d","#ffb703","#3ac4ff","#8ac926","#c77dff","#ffffff","#ff7a00","#e8c274"];
+function burst(x, y, n){
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, s = 2+Math.random()*7;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,w:3+Math.random()*5,h:8+Math.random()*10,
+      r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLORS[(Math.random()*COLORS.length)|0],life:1,decay:.004+Math.random()*.006});
+  }
+  if(!raf) raf = requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight+40);
+  for(const p of parts){
+    p.vx*=.985; p.vy=p.vy*.985+.12; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=p.decay;
+    ctx.save(); ctx.globalAlpha=Math.max(p.life,0); ctx.translate(p.x*dpr,p.y*dpr); ctx.rotate(p.r);
+    ctx.fillStyle=p.c; ctx.fillRect(-p.w*dpr/2,-p.h*dpr/2,p.w*dpr,p.h*dpr); ctx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+  if(!raf) ctx.clearRect(0,0,cv.width,cv.height);
+}
+function celebrate(){
+  if(reduce) return;
+  const r = stage.getBoundingClientRect();
+  const pts = [[.85,.3],[.15,.45],[.7,.12],[.3,.2],[.9,.65],[.1,.7],[.5,.35]];
+  pts.forEach((p,i)=>setTimeout(()=>burst(r.left+r.width*p[0], r.top+r.height*p[1], 90), i*260));
+}
+
+/* ---- Apertura ---- */
+function openInvite(){
+  if(stage.classList.contains("open")) return;
+  stage.classList.add("open");
+  $("kicker").textContent = "Sei invitato a festeggiare";
+  $("status").textContent = "L'invito è aperto";
+  celebrate();
+  seal.tabIndex = -1;
+}
+seal.addEventListener("click", openInvite);
+
+/* ---- Musica ---- */
+let audio = null, synth = null, musicOn = false;
+function makeSynth(){
+  const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null;
+  const ac = new AC(), master = ac.createGain(); master.gain.value = .0; master.connect(ac.destination);
+  const notes = [392,494,587,659,587,494,440,523,659,784,659,523];
+  let i = 0, timer = 0;
+  function play(){
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = "triangle"; o.frequency.value = notes[i++ % notes.length];
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.5,t+.03); g.gain.exponentialRampToValueAtTime(.001,t+1.1);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+1.2);
+  }
+  return {
+    start(){ ac.resume(); master.gain.setTargetAtTime(.22,ac.currentTime,.1); if(!timer){ play(); timer=setInterval(play,520);} },
+    stop(){ master.gain.setTargetAtTime(0,ac.currentTime,.1); clearInterval(timer); timer=0; }
+  };
+}
+async function toggleMusic(){
+  const b = $("musicBtn");
+  try{
+    if(CONFIG.musicSrc){
+      audio = audio || Object.assign(new Audio(CONFIG.musicSrc),{loop:true});
+      if(!musicOn) await audio.play(); else audio.pause();
+    } else {
+      synth = synth || makeSynth();
+      if(!synth) return;
+      musicOn ? synth.stop() : synth.start();
+    }
+    musicOn = !musicOn;
+    b.innerHTML = musicOn ? "&#9835; Ferma musica" : "&#9835; Attiva musica";
+  }catch(e){ b.textContent = "Musica non disponibile"; }
+}
+$("musicBtn").addEventListener("click", toggleMusic);
+
+/* ---- Messaggio vocale ---- */
+if(CONFIG.voiceSrc){ $("voiceAudio").src = CONFIG.voiceSrc; $("voice").classList.add("on"); }
+
+/* ---- Conferma presenza ---- */
+const dlg = $("dlg"); let answer = "yes";
+$("rsvpBtn").addEventListener("click", () => { dlg.showModal(); $("name").focus(); update(); });
+$("cancel").addEventListener("click", () => dlg.close());
+document.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => {
+  answer = b.dataset.v;
+  document.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("guestsRow").style.display = answer === "yes" ? "" : "none";
+  $("allergyRow").style.display = answer === "yes" ? "" : "none";
+  update();
+}));
+function message(){
+  const name = $("name").value.trim();
+  const g = $("guests").value;
+  if(answer === "yes"){
+    return `Ciao Antonio, sono ${name}. Confermo la mia presenza al tuo 18° compleanno del 29 gennaio a Villa Andrea.` + (g !== "1" ? ` Saremo in ${g}.` : "") + ` Intolleranze o allergie: ${$("allergy").value.trim() || "nessuna"}.` + ` A presto!`;
+  }
+  return `Ciao Antonio, sono ${name}. Purtroppo non riesco a esserci al tuo 18° compleanno del 29 gennaio. Ti auguro una serata bellissima!`;
+}
+function update(){
+  const base = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}` : "https://wa.me/";
+  $("send").href = `${base}?text=${encodeURIComponent(message())}`;
+}
+$("name").addEventListener("input", () => { $("err").textContent = ""; update(); });
+$("guests").addEventListener("change", update);
+$("allergy").addEventListener("input", update);
+$("send").addEventListener("click", e => {
+  if(!$("name").value.trim()){ e.preventDefault(); $("err").textContent = "Scrivi il tuo nome prima di inviare."; $("name").focus(); return; }
+  update(); setTimeout(() => dlg.close(), 300);
+});
+update();
+</script>
+</body>
+</html>
