@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b0805">
+<link rel="apple-touch-icon" href="app-icona.png">
+<link rel="icon" href="app-icona.png">
+<title>Inviti 18</title>
+<style>
+:root{--oro:#d9a441;--oro2:#ffdf9a;--testo:#f0dcae;--filo:rgba(217,164,65,.34);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:#0b0805;color:var(--testo);font:500 17px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));max-width:620px;margin:auto}
+h1{font-family:Didot,Georgia,serif;color:var(--oro2);font-size:28px;line-height:1.15}
+h2{font-size:19px;color:var(--oro2);margin-bottom:12px}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.numeri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.numeri div{border:1px solid var(--filo);border-radius:10px;padding:10px 4px;text-align:center;background:#140e07}
+.numeri b{display:block;font-size:30px;line-height:1.1;color:var(--oro2);font-variant-numeric:tabular-nums}
+.numeri span{font-size:13px;color:#c9ab70}
+.numeri .grande{grid-column:1/-1;background:#2a1c07;border-color:var(--oro)}
+.numeri .grande b{font-size:44px}
+button,a.b{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:48px;padding:12px 16px;border:1px solid var(--oro);background:transparent;color:var(--oro2);border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pieno{background:var(--oro)!important;color:#1c1204!important}
+.piccolo{min-height:40px;padding:8px 12px;font-size:15px;border-color:var(--filo)}
+input,textarea,select{width:100%;font-family:inherit;font-size:17px;font-weight:500;line-height:1.3;padding:13px;background:#171008;border:1px solid var(--filo);color:#fff3d6;border-radius:8px}
+label{display:block;font-size:15px;color:var(--oro2);margin:0 0 6px;font-weight:600}
+.blocco{border:1px solid var(--filo);border-radius:12px;padding:14px;margin-bottom:14px;background:#110c06}
+.campo{margin-bottom:12px}
+.filtri{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.filtri button{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border-color:var(--filo);font-size:15px}
+.filtri button[aria-pressed=true]{background:var(--oro);color:#1c1204}
+.ospite{border:1px solid var(--filo);border-radius:12px;padding:12px;margin-bottom:10px;background:#140e07}
+.riga{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.nome{font-size:19px;font-weight:700;color:#fff3d6;overflow-wrap:anywhere}
+.stato{flex:none;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--filo)}
+.s-si{background:#17492a;border-color:#3fa766;color:#dbffe8}.s-no{background:#4c1b17;border-color:#c4685d;color:#ffe1dd}.s-attesa{background:#3a2a09;color:var(--oro2)}
+.note{font-size:15px;color:#c9ab70;overflow-wrap:anywhere}
+.intol{margin-top:6px;border-left:3px solid #ffb347;padding-left:8px;color:#ffe2b0;overflow-wrap:anywhere}
+.azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.azioni .grosso{flex:1 1 100%}
+#avviso{position:sticky;top:8px;z-index:3;background:#4c1b17;border:1px solid #c4685d;border-radius:8px;padding:12px;margin-bottom:12px}
+#avviso.bene{background:#17492a;border-color:#3fa766}
+dialog{margin:auto;width:min(94%,460px);max-height:92vh;border:1px solid var(--oro);border-radius:12px;background:#0f0a05;color:var(--testo);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.due{display:flex;gap:8px;margin-top:6px}.due>*{flex:1}
+summary{cursor:pointer;min-height:40px;font-weight:600;color:var(--oro2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="testa"><h1>Inviti 18<br><span class="note">Antonio Pasquale · 29 gennaio</span></h1></div>
+<p id="avviso" role="alert" hidden></p>
+
+<p class="blocco intol" id="inHome" hidden>Stai usando l'icona sulla schermata Home: qui l'elenco è separato e le risposte non arrivano. Apri la pagina in <b>Safari</b> e salvala nei Preferiti.</p>
+
+<div class="blocco" id="arrivata" hidden>
+  <h2>Risposta ricevuta, ma qui l'elenco è vuoto</h2>
+  <p class="note" style="margin-bottom:10px">Se l'elenco lo hai già riempito, questa pagina non si è aperta in Safari: tocca «Copia la risposta», apri l'app in Safari e usa «Incolla la risposta». Se sei un invitato, non devi fare niente.</p>
+  <button class="pieno" id="copiaRisposta" type="button" style="width:100%;margin-bottom:8px">Copia la risposta</button>
+  <button id="tieni" type="button" style="width:100%">Segnala qui lo stesso</button>
+</div>
+
+<div class="blocco" id="primo" hidden>
+  <h2>Prima di cominciare</h2>
+  <div class="campo"><label for="mioNumero">Il tuo numero WhatsApp</label><input id="mioNumero" type="tel" inputmode="tel" maxlength="20" placeholder="Es. 333 123 4567"></div>
+  <p class="note" style="margin-bottom:10px">Le risposte degli invitati arriveranno a questo numero. Usa la pagina in <b>Safari</b> e salvala nei <b>Preferiti</b> (non sulla schermata Home).</p>
+  <button class="pieno" id="salvaNumero" type="button" style="width:100%">Comincia</button>
+  <label class="piccolo" for="file1" style="display:block;text-align:center;margin-top:14px;cursor:pointer">Ho già una copia: riprendila</label>
+  <input id="file1" type="file" accept=".json,application/json" style="margin-top:6px">
+</div>
+
+<main id="app" hidden>
+  <div class="numeri">
+    <div class="grande"><b id="nPersone">0</b><span>persone che vengono</span></div>
+    <div><b id="nSi">0</b><span>hanno detto sì</span></div>
+    <div><b id="nNo">0</b><span>non possono</span></div>
+    <div><b id="nAttesa">0</b><span>senza risposta</span></div>
+  </div>
+
+  <p class="blocco intol" id="daSalvare" hidden></p>
+
+  <details class="blocco" id="incollaBox"><summary>Incolla la risposta</summary>
+    <p class="note" style="margin:8px 0">In WhatsApp tieni premuto il messaggio dell'invitato, «Copia», poi incolla qui.</p>
+    <textarea id="incolla" rows="4" aria-label="Messaggio dell'invitato"></textarea>
+    <button id="segnaIncolla" type="button" style="width:100%;margin-top:8px">Segna</button>
+  </details>
+
+  <form class="blocco" id="nuovo" autocomplete="off">
+    <h2>Aggiungi un invitato</h2>
+    <div class="campo"><label for="nome">Nome</label><input id="nome" type="text" maxlength="80" placeholder="Es. Marco Rossi"></div>
+    <div class="campo"><label for="tel">Numero WhatsApp</label><input id="tel" type="tel" inputmode="tel" maxlength="20" placeholder="Es. 333 123 4567"></div>
+    <button class="pieno" type="submit" style="width:100%">Aggiungi</button>
+  </form>
+
+  <div class="filtri" id="filtri" role="group" aria-label="Filtra l'elenco"></div>
+  <input id="cerca" type="text" placeholder="Cerca un nome" aria-label="Cerca un nome" style="margin-bottom:10px">
+  <div id="elenco"></div>
+
+  <details class="blocco" id="riepilogo" hidden><summary id="titIntol">Intolleranze</summary><div id="listaIntol" style="margin-top:8px"></div></details>
+
+  <div class="blocco">
+    <h2>Non perdere l'elenco</h2>
+    <p class="note" style="margin-bottom:10px">L'elenco sta solo su questo telefono. Salva una copia ogni volta che aggiungi inviti o arrivano risposte: Safari può cancellarlo se non apri la pagina per una settimana.</p>
+    <button class="pieno" id="copiaFile" type="button" style="width:100%">Salva una copia</button>
+    <label for="file2" style="margin-top:14px">Riprendi la copia</label><input id="file2" type="file" accept=".json,application/json">
+  </div>
+
+  <div class="blocco">
+    <h2>Elenco per la sala</h2>
+    <button id="scarica" type="button" style="width:100%">Scarica per Excel</button>
+    <details style="margin-top:14px"><summary>Il mio numero</summary><div class="campo" style="margin-top:8px"><input id="numero2" type="tel" maxlength="20" aria-label="Il mio numero WhatsApp"></div><p class="note">Se lo cambi, vale per gli inviti che mandi da ora.</p></details>
+    <details style="margin-top:10px"><summary>Messaggio che mandi</summary><div class="campo" style="margin-top:8px"><textarea id="msg" rows="7" aria-label="Messaggio"></textarea></div><p class="note">{nome} diventa il nome dell'invitato, {link} il suo invito personale.</p></details>
+    <details style="margin-top:10px"><summary>Dopo la festa</summary><p class="note" style="margin:8px 0">Cancella nomi, numeri e risposte da questo telefono. Cancella anche le copie salvate e le chat. Non si torna indietro.</p><button id="cancella" type="button">Cancella tutto</button></details>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt">Modifica</h2>
+  <div class="campo"><label for="mNome">Nome</label><input id="mNome" type="text" maxlength="80"></div>
+  <div class="campo"><label for="mTel">Numero WhatsApp</label><input id="mTel" type="tel" maxlength="20"></div>
+  <div class="campo"><label for="mCi">Risposta</label><select id="mCi"><option value="">Non ha ancora risposto</option><option value="si">Viene</option><option value="no">Non può</option></select></div>
+  <div id="mSoloSi">
+    <div class="campo"><label for="mQ">Quante persone</label><select id="mQ"></select></div>
+    <div class="campo"><label for="mInt">Intolleranze o allergie</label><input id="mInt" type="text" maxlength="300"></div>
+  </div>
+  <div class="due"><button type="button" id="mAnnulla">Annulla</button><button type="button" class="pieno" id="mSalva">Salva</button></div>
+  <button type="button" id="mElimina" class="piccolo" style="width:100%;margin-top:14px">Togli dall'elenco</button>
+</dialog>
+
+<script>
+/* Tutto resta nel telefono (localStorage). Nessun dato va su un server. */
+const SITO=new URL("../",location.href).href;
+const $=i=>document.getElementById(i);
+const CHIAVE="inviti18";
+const MESSAGGIO="Ciao {nome}! Il 29 gennaio compio 18 anni e ti voglio con me. Ore 20:00, Villa Andrea, Via Giovanni De Marco 9, Frignano. Apri il tuo invito, guarda il video e dimmi se ci sei: {link} Antonio";
+let filtro="tutti",inModifica=null,inSospeso=null,leggibile=true;
+
+/* si rilegge sempre prima di scrivere: con più schede aperte non si perde niente */
+function leggi(){let d=null;try{d=JSON.parse(localStorage.getItem(CHIAVE))}catch{leggibile=false}
+  return Object.assign({numero:"",messaggio:MESSAGGIO,inviti:[],modificato:0,copiato:0},d||{})}
+function muta(f,conta=true){const d=leggi();f(d);if(conta)d.modificato=Date.now();
+  try{localStorage.setItem(CHIAVE,JSON.stringify(d))}catch{avvisa("Il telefono non mi lascia salvare: controlla di non essere in navigazione privata.")}
+  disegna();return d}
+
+function avvisa(t,bene){const a=$("avviso");a.textContent=t;a.className=bene?"bene":"";a.hidden=!t;clearTimeout(a._t);if(t)a._t=setTimeout(()=>a.hidden=true,bene?5000:9000)}
+const casuale=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,"0")).join("");
+
+/* numero per wa.me: solo cifre, con 39 davanti ai cellulari italiani */
+function perWhatsapp(t){let n=String(t||"").replace(/\D/g,"");if(n.startsWith("00"))n=n.slice(2);if(n.length<=10&&n.startsWith("3"))n="39"+n;return n.length>=11&&n.length<=15?n:""}
+const stato=o=>o.ci===1?"si":o.ci===0?"no":"attesa";
+const linkDi=(o,d)=>SITO+"#i="+o.codice+"&w="+d.numero;
+function urlWa(o,d){const t=d.messaggio.replaceAll("{nome}",o.nome.split(" ")[0]).replaceAll("{link}",linkDi(o,d));return "https://wa.me/"+perWhatsapp(o.telefono)+"?text="+encodeURIComponent(t)}
+function nuovoOspite(nome,telefono,codice){return{id:casuale(8),codice:codice||casuale(8),nome,telefono,inviato:0,ci:null,persone:0,intolleranze:"",risposto:0,fonte:""}}
+
+/* ---------- risposte degli invitati ---------- */
+const pulito=(v,n)=>String(v??"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,n);
+function leggiRisposta(testo){
+  const m=String(testo).match(/#r=([A-Za-z0-9_-]{10,2000})/);if(!m)return null;
+  try{const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+    const q=Number(j.q);if(!/^[0-9a-f]{8,32}$/.test(j.c)||(j.s!==0&&j.s!==1)||(j.s===1&&!(Number.isInteger(q)&&q>=1&&q<=10))||!pulito(j.n,80))return null;
+    return{c:j.c,ci:j.s,persone:j.s?q:0,intolleranze:j.s?pulito(j.t,300):"",nome:pulito(j.n,80),d:Number(j.d)||0}}catch{return null}}
+const chiaveNome=s=>s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g," ").trim();
+const stessoNome=(a,b)=>{a=chiaveNome(a).split(" ");b=chiaveNome(b).split(" ");return a.some(p=>p.length>1&&b.includes(p))};
+function segna(r){
+  const d=leggi(),conCodice=d.inviti.filter(o=>o.codice===r.c);
+  let o=conCodice.find(o=>stessoNome(o.nomeRisposta||o.nome,r.nome)||stessoNome(o.nome,r.nome));
+  if(!o&&conCodice.length&&confirm("La risposta è di «"+r.nome+"», ma il link era di «"+conCodice[0].nome+"».\n\nOK = è la stessa persona\nAnnulla = è un'altra persona"))o=conCodice[0];
+  if(o&&o.risposto&&r.d&&r.d<o.risposto&&!confirm("Questa risposta di "+o.nome+" è più vecchia di quella già segnata. La segno lo stesso?"))return;
+  const uguale=o&&o.ci===r.ci&&o.persone===r.persone&&o.intolleranze===r.intolleranze;
+  const nuovo=!o;
+  muta(d=>{let x=o&&d.inviti.find(y=>y.id===o.id);
+    if(!x){x=nuovoOspite(r.nome,"",r.c);d.inviti.push(x)}
+    Object.assign(x,{ci:r.ci,persone:r.persone,intolleranze:r.intolleranze,risposto:r.d||Date.now(),fonte:"invitato",nomeRisposta:r.nome});if(!x.inviato)x.inviato=x.risposto},!uguale);
+  const chi=o?o.nome:r.nome;
+  avvisa(uguale?"La risposta di "+chi+" c'era già.":"Segnato: "+chi+(r.ci?" viene"+(r.persone>1?" in "+r.persone:""):" non può venire")+(nuovo?" (nuovo in elenco)":"")+".",true)}
+
+/* ---------- elenco ---------- */
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const FILTRI=[["tutti","Tutti",()=>true],["dainviare","Da inviare",o=>!o.inviato&&o.ci===null],["attesa","Senza risposta",o=>o.inviato&&o.ci===null],["si","Vengono",o=>o.ci===1],["no","Non possono",o=>o.ci===0]];
+
+function disegna(){
+  const d=leggi(),pronto=!!d.numero;
+  $("primo").hidden=pronto||!!inSospeso;$("app").hidden=!pronto;$("arrivata").hidden=!inSospeso;
+  if(!pronto)return;
+  const inviti=[...d.inviti].sort((a,b)=>a.nome.localeCompare(b.nome,"it"));
+  const si=inviti.filter(o=>o.ci===1);
+  $("nPersone").textContent=si.reduce((s,o)=>s+(o.persone||0),0);$("nSi").textContent=si.length;
+  $("nNo").textContent=inviti.filter(o=>o.ci===0).length;$("nAttesa").textContent=inviti.filter(o=>o.ci===null).length;
+  $("daSalvare").hidden=!(inviti.length&&d.modificato>d.copiato);$("daSalvare").textContent="Ci sono novità non ancora salvate in una copia: tocca «Salva una copia» qui sotto.";
+  $("filtri").replaceChildren(...FILTRI.map(([k,t,f])=>{const b=el("button",null,t+" "+inviti.filter(f).length);b.type="button";b.setAttribute("aria-pressed",k===filtro);b.onclick=()=>{filtro=k;disegna()};return b}));
+  const q=$("cerca").value.trim().toLowerCase();
+  const lista=inviti.filter(FILTRI.find(f=>f[0]===filtro)[2]).filter(o=>o.nome.toLowerCase().includes(q));
+  $("elenco").replaceChildren(...(lista.length?lista.map(o=>scheda(o,d)):[el("p","note",inviti.length?"Nessuno in questo elenco.":"Ancora nessun invitato: aggiungi il primo qui sopra.")]));
+  const intol=si.filter(o=>o.intolleranze&&!/^(no|nessuna|niente|nulla)\.?$/i.test(o.intolleranze));
+  $("riepilogo").hidden=!intol.length;$("titIntol").textContent="Intolleranze e allergie ("+intol.length+")";
+  $("listaIntol").replaceChildren(...intol.map(o=>el("p","intol",o.nome+(o.persone>1?" (in "+o.persone+")":"")+": "+o.intolleranze)));
+  if(document.activeElement!==$("msg"))$("msg").value=d.messaggio;
+  if(document.activeElement!==$("numero2"))$("numero2").value=d.numero;
+}
+
+function scheda(o,d){
+  const c=el("div","ospite"),r=el("div","riga"),s=stato(o);
+  r.append(el("div","nome",o.nome),el("span","stato s-"+s,s==="si"?"Viene"+(o.persone>1?" in "+o.persone:""):s==="no"?"Non può":o.inviato?"In attesa":"Da inviare"));
+  c.append(r,el("p","note",(o.telefono||"Senza numero")+(o.inviato?" · inviato il "+new Date(o.inviato).toLocaleDateString("it-IT",{day:"numeric",month:"long"}):"")+(o.fonte==="mano"?" · segnato da te":"")));
+  if(o.ci===1&&o.intolleranze)c.append(el("p","intol","Intolleranze: "+o.intolleranze));
+  const az=el("div","azioni"),a=el("a","b grosso"+(!o.inviato&&o.ci===null?" pieno":""),o.inviato?"Invia di nuovo":"Invia su WhatsApp");
+  a.href=urlWa(o,d);a.target="_blank";a.rel="noopener noreferrer";
+  a.addEventListener("click",()=>setTimeout(()=>muta(d=>{const x=d.inviti.find(y=>y.id===o.id);if(x)x.inviato=Date.now()}),300));
+  const cp=el("button","piccolo","Copia link");cp.type="button";cp.onclick=async()=>{try{await navigator.clipboard.writeText(linkDi(o,d));avvisa("Link di "+o.nome+" copiato.",true)}catch{prompt("Copia il link:",linkDi(o,d))}};
+  const md=el("button","piccolo","Modifica");md.type="button";md.onclick=()=>modifica(o);
+  az.append(a,cp,md);c.append(az);return c}
+
+function modifica(o){inModifica=o;$("mNome").value=o.nome;$("mTel").value=o.telefono;$("mCi").value=o.ci===1?"si":o.ci===0?"no":"";$("mQ").value=o.persone||1;$("mInt").value=o.intolleranze||"";$("mSoloSi").hidden=$("mCi").value!=="si";$("dlg").showModal()}
+$("mQ").append(...[1,2,3,4,5,6,7,8,9,10].map(n=>new Option(n,n)));
+$("mCi").onchange=()=>$("mSoloSi").hidden=$("mCi").value!=="si";
+$("mAnnulla").onclick=()=>$("dlg").close();
+$("mSalva").onclick=()=>{
+  const nome=pulito($("mNome").value,80),v=$("mCi").value;if(!nome){$("mNome").focus();return}
+  const ci=v==="si"?1:v==="no"?0:null,persone=ci===1?+$("mQ").value:0,intolleranze=ci===1?pulito($("mInt").value,300):"";
+  $("dlg").close();
+  muta(d=>{const x=d.inviti.find(y=>y.id===inModifica.id);if(!x)return;
+    if(x.ci!==ci||x.persone!==persone||x.intolleranze!==intolleranze)Object.assign(x,{ci,persone,intolleranze,risposto:ci===null?0:Date.now(),fonte:ci===null?"":"mano"});
+    Object.assign(x,{nome,telefono:pulito($("mTel").value,20)})});avvisa("Salvato.",true)};
+$("mElimina").onclick=()=>{const o=inModifica;if(!confirm("Togliere "+o.nome+" dall'elenco?"))return;$("dlg").close();muta(d=>d.inviti=d.inviti.filter(x=>x.id!==o.id));avvisa("Tolto dall'elenco.",true)};
+
+$("nuovo").addEventListener("submit",e=>{
+  e.preventDefault();const nome=pulito($("nome").value,80),tel=pulito($("tel").value,20),n=perWhatsapp(tel);
+  if(!nome){avvisa("Scrivi il nome.");$("nome").focus();return}
+  if(tel&&!n){avvisa("Il numero sembra incompleto: controllalo.");$("tel").focus();return}
+  if(n&&leggi().inviti.some(o=>perWhatsapp(o.telefono)===n)&&!confirm("Questo numero c'è già. Aggiungo lo stesso?"))return;
+  filtro="tutti";$("cerca").value="";muta(d=>d.inviti.push(nuovoOspite(nome,tel)));$("nuovo").reset();avvisa(nome+" aggiunto. Ora tocca «Invia su WhatsApp».",true)});
+
+/* ---------- numero, messaggio, incolla ---------- */
+function salvaNumero(v){const n=perWhatsapp(v);if(!n){avvisa("Il numero sembra incompleto: controllalo.");return false}muta(d=>d.numero=n,false);conserva();return true}
+$("salvaNumero").onclick=()=>salvaNumero($("mioNumero").value);
+$("numero2").onchange=()=>{if(salvaNumero($("numero2").value))avvisa("Numero cambiato.",true);else disegna()};
+$("msg").onchange=()=>{const v=$("msg").value;if(!v.includes("{link}")){avvisa("Nel messaggio deve restare {link}: ho rimesso quello di prima.");$("msg").value=leggi().messaggio}else muta(d=>d.messaggio=v)};
+$("segnaIncolla").onclick=()=>{const r=leggiRisposta($("incolla").value);if(!r){avvisa("Non trovo la risposta: copia tutto il messaggio, compreso il link in fondo.");return}$("incolla").value="";$("incollaBox").open=false;segna(r)};
+
+/* ---------- copie ed Excel ---------- */
+async function consegna(testo,nome,tipo){
+  const file=new File([testo],nome,{type:tipo});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return true}catch(e){if(e.name==="AbortError")return false}}
+  const a=el("a");a.href=URL.createObjectURL(file);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true}
+const oggi=()=>new Date().toISOString().slice(0,10);
+$("copiaFile").onclick=async()=>{if(await consegna(JSON.stringify({...leggi(),tipo:CHIAVE},null,1),"copia-inviti-18-"+oggi()+".json","application/json")){muta(d=>d.copiato=Date.now(),false);avvisa("Copia pronta: tienila in «File».",true)}};
+async function riprendi(input){
+  const f=input.files[0];input.value="";if(!f)return;
+  let c;try{c=JSON.parse(await f.text())}catch{c=null}
+  if(!c||c.tipo!==CHIAVE||!Array.isArray(c.inviti)){avvisa("Questo file non è una copia degli inviti.");return}
+  const ora=leggi().inviti.length;
+  if(ora&&!confirm("Sostituisco l'elenco di adesso ("+ora+" invitati) con la copia ("+c.inviti.length+")?"))return;
+  const inviti=c.inviti.filter(o=>o&&typeof o.nome==="string"&&typeof o.id==="string"&&/^[0-9a-f]{8,32}$/.test(o.codice)).map(o=>({...o,telefono:String(o.telefono||""),intolleranze:String(o.intolleranze||""),ci:o.ci===1?1:o.ci===0?0:null,persone:Number(o.persone)||0}));
+  muta(d=>{d.inviti=inviti;d.numero=perWhatsapp(c.numero)||d.numero;if(String(c.messaggio).includes("{link}"))d.messaggio=String(c.messaggio);d.copiato=Date.now()+1000});
+  conserva();avvisa("Elenco ripreso: "+inviti.length+" invitati.",true)}
+$("file1").onchange=e=>riprendi(e.target);$("file2").onchange=e=>riprendi(e.target);
+
+/* Excel italiano: punto e virgola, BOM; le celle che iniziano con =+-@ vengono disarmate */
+function cella(v){let s=String(v??"");if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function csv(){const inviti=leggi().inviti,righe=[["Nome","Numero","Risposta","Persone","Intolleranze","Invito inviato","Risposto il"]];
+  const g=x=>x?new Date(x).toLocaleDateString("it-IT"):"";
+  for(const o of inviti)righe.push([o.nome,o.telefono,o.ci===1?"Viene":o.ci===0?"Non può":"Senza risposta",o.ci===1?o.persone:"",o.intolleranze,g(o.inviato),g(o.risposto)]);
+  righe.push(["TOTALE PERSONE","","",inviti.filter(o=>o.ci===1).reduce((s,o)=>s+o.persone,0),"","",""]);
+  return "﻿"+righe.map(r=>r.map(cella).join(";")).join("\r\n")}
+$("scarica").onclick=()=>consegna(csv(),"invitati-18-antonio.csv","text/csv");
+$("cancella").onclick=()=>{if(prompt("Per cancellare tutto scrivi CANCELLA")!=="CANCELLA")return;localStorage.removeItem(CHIAVE);$("mioNumero").value="";disegna();avvisa("Elenco cancellato.",true)};
+$("cerca").oninput=disegna;
+
+/* ---------- apertura ---------- */
+function conserva(){try{navigator.storage?.persist?.()}catch{}}
+function dalLink(){
+  const r=leggiRisposta(location.hash);if(!location.hash.startsWith("#r="))return;
+  const intero=location.href;history.replaceState(null,"",location.pathname);
+  if(!r){avvisa("Questa risposta è rovinata: chiedi di rimandarla.");return}
+  if(leggi().numero)segna(r);else{inSospeso={r,intero};disegna()}}
+$("copiaRisposta").onclick=async()=>{try{await navigator.clipboard.writeText(inSospeso.intero);avvisa("Copiata. Ora apri l'app in Safari e incollala.",true)}catch{prompt("Copia questo:",inSospeso.intero)}};
+$("tieni").onclick=()=>{const r=inSospeso.r;inSospeso=null;segna(r);disegna();if(!leggi().numero)avvisa("Segnato. Scrivi il tuo numero per vedere l'elenco.",true)};
+$("inHome").hidden=!(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches);
+addEventListener("storage",disegna);addEventListener("hashchange",dalLink);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("dlg").open)disegna()});
+disegna();dalLink();
+if(!leggibile)avvisa("Non riesco a leggere l'elenco salvato: riprendi l'ultima copia.");
+</script>
+</body>
+</html>

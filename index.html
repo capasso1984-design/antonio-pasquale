@@ -72,10 +72,23 @@ input::placeholder{color:#a88d5c}
 #errore{color:var(--oro-chiaro);font-weight:600;min-height:24px}
 .due{display:flex;gap:10px}.due .tasto{flex:1;padding:15px 10px;width:auto}.due .pieno{flex:1.7}
 [hidden]{display:none!important}
+#velo{position:fixed;inset:0;z-index:20;background:#050403;display:flex;align-items:center;justify-content:center}
+#velo video{width:100%;height:100%;object-fit:contain;background:#050403}
+#veloSotto{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 20px max(18px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(5,4,3,.92) 34%)}
+#veloSalta{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:auto;min-height:44px;padding:9px 18px;font-size:15px}
+#ciao{font:700 24px/1.25 var(--titolo);color:var(--oro-chiaro)}
+body.velato{overflow:hidden}
+.avviso{font-size:14px;color:#c9ab70;margin-bottom:14px}
+#gia{color:var(--oro-chiaro);font-weight:600}
 @media(prefers-reduced-motion:reduce){#tocca,.suona #barre i{animation:none}#riga{transition:none}}
 </style>
 </head>
 <body>
+<div id="velo">
+  <video id="filmato" src="video.mp4" poster="copertina.jpg" playsinline preload="metadata"></video>
+  <button class="tasto" id="veloSalta" type="button">Salta</button>
+  <div id="veloSotto"><p id="ciao">Sei invitato</p><button class="tasto pieno" id="guarda" type="button">Guarda il video</button></div>
+</div>
 <canvas id="scena" aria-hidden="true"></canvas>
 <main>
 <section id="apertura">
@@ -96,8 +109,8 @@ input::placeholder{color:#a88d5c}
   <div class="gruppo"><a class="tasto" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Andrea+Via+Giovanni+De+Marco+9+Frignano">Indicazioni</a></div>
 </section>
 <section id="finale">
-  <h2 class="oro">Ci sarai?</h2><p>Dimmi se ci sei, ci tengo.</p>
-  <div class="gruppo"><button class="tasto pieno" id="apri" type="button">Conferma su WhatsApp</button></div>
+  <h2 class="oro">Ci sarai?</h2><p>Dimmi se ci sei, ci tengo.</p><p id="gia" hidden></p>
+  <div class="gruppo"><button class="tasto pieno" id="apri" type="button">Conferma su WhatsApp</button><button class="tasto" id="rivedi" type="button">Rivedi il video</button></div>
 </section>
 </main>
 <button class="tasto" id="musica" type="button" aria-pressed="false"><span id="barre" aria-hidden="true"><i></i><i></i><i></i></span><span id="mtxt">Musica</span></button>
@@ -109,13 +122,20 @@ input::placeholder{color:#a88d5c}
   <fieldset class="campo"><legend>Ci sarai?</legend><div class="scelte"><label><input type="radio" name="ci" id="si" value="si" checked><span>Ci sarò</span></label><label><input type="radio" name="ci" id="no" value="no"><span>Non posso</span></label></div></fieldset>
   <fieldset class="campo soloSi"><legend>Quante persone, te compreso</legend><div class="scelte" id="quanti"></div></fieldset>
   <div class="campo soloSi"><label for="intol">Intolleranze o allergie</label><input id="intol" type="text" placeholder="Nessuna, oppure scrivile qui"></div>
+  <p class="avviso">Si apre WhatsApp col messaggio pronto: premi Invia. La risposta non resta su nessun sito.</p>
   <p id="errore" role="alert"></p>
-  <div class="due"><button class="tasto" type="button" id="chiudi">Annulla</button><a class="tasto pieno" id="invia" href="https://wa.me/393496491033">Apri WhatsApp</a></div>
+  <div class="due"><button class="tasto" type="button" id="chiudi">Annulla</button><a class="tasto pieno" id="invia" href="https://wa.me/393496491033" target="_blank" rel="noopener">Apri WhatsApp</a></div>
  </form>
 </dialog>
 
 <script>
-const WHATSAPP="393496491033", FESTA=Date.parse("2027-01-29T20:00:00+01:00");
+/* invito personale: codice e numero di chi raccoglie stanno dopo il # del link */
+const PARTE=new URLSearchParams(location.hash.slice(1));
+const APP=new URL("v-eccb842da0b42024/",location.href.split("#")[0]).href;
+const casa={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let CODICE=/^[0-9a-f]{8,32}$/.test(PARTE.get("i")||"")?PARTE.get("i"):"";
+if(!CODICE){CODICE=casa.get("invito18-mio")||[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join("");casa.set("invito18-mio",CODICE)}
+const WHATSAPP=/^\d{11,15}$/.test(PARTE.get("w")||"")?PARTE.get("w"):"393496491033", FESTA=Date.parse("2027-01-29T20:00:00+01:00");
 const $=i=>document.getElementById(i),root=document.documentElement,calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* conto alla rovescia, ora italiana */
 function conta(){let s=Math.floor((FESTA-Date.now())/1000);const p=n=>String(n).padStart(2,"0");
@@ -126,14 +146,31 @@ conta();setInterval(conta,1000);
 /* conferma */
 $("quanti").innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="q" id="q${n}" value="${n}"${n==1?" checked":""}><span>${n}</span></label>`).join("");
 const val=n=>document.querySelector(`input[name=${n}]:checked`).value,dlg=$("dlg");
-function messaggio(){const n=$("nome").value.trim();if(val("ci")=="si"){const q=val("q");
-    return `Ciao Antonio, sono ${n}. Confermo la mia presenza al tuo 18° compleanno del 29 gennaio a Villa Andrea.`+(q!="1"?` Saremo in ${q}.`:"")+` Intolleranze o allergie: ${$("intol").value.trim()||"nessuna"}. A presto!`}
-  return `Ciao Antonio, sono ${n}. Purtroppo non riesco a esserci al tuo 18° compleanno del 29 gennaio. Ti auguro una serata bellissima!`}
+function dati(){const si=val("ci")=="si";return{c:CODICE,s:si?1:0,q:si?Number(val("q")):0,t:si?$("intol").value.trim().slice(0,300):"",n:$("nome").value.trim().slice(0,80),d:Date.now()}}
+const b64=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function messaggio(){const r=dati();const testo=r.s?`Ciao, sono ${r.n}. Confermo la mia presenza al 18° di Antonio Pasquale del 29 gennaio a Villa Andrea.`+(r.q>1?` Saremo in ${r.q}.`:"")+` Intolleranze o allergie: ${r.t||"nessuna"}. A presto!`
+    :`Ciao, sono ${r.n}. Purtroppo non riesco a esserci al 18° di Antonio Pasquale del 29 gennaio. Tanti auguri, buona festa!`;
+  return testo+`\n\nSegna la risposta (per chi tiene l'elenco):\n${APP}#r=${b64(r)}`}
 function aggiorna(){document.querySelectorAll(".soloSi").forEach(e=>e.hidden=val("ci")!="si");$("invia").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(messaggio())}`;if($("nome").value.trim())$("errore").textContent=""}
+const RICORDO="invito18-"+CODICE;
+function ricordata(){try{return JSON.parse(casa.get(RICORDO))}catch{return null}}
+function riempi(){const r=ricordata();if(!r)return;$("nome").value=r.n;$(r.s?"si":"no").checked=true;const q=r.q&&$("q"+r.q);if(q)q.checked=true;$("intol").value=r.t}
+function giaRisposto(){const r=ricordata();if(!r)return;$("gia").hidden=false;
+  $("gia").textContent=r.s?`Hai risposto che vieni${r.q>1?" in "+r.q:""}.`:"Hai risposto che non puoi venire.";$("apri").textContent="Cambia risposta"}
+giaRisposto();
+/* video: parte al tocco, con l'audio, e si può saltare */
+const velo=$("velo"),film=$("filmato");
+function chiudiVelo(){film.pause();velo.hidden=true;document.body.classList.remove("velato");window.__velo=false;dispatchEvent(new Event("velochiuso"))}
+document.body.classList.add("velato");window.__velo=true;
+$("guarda").addEventListener("click",()=>{$("veloSotto").hidden=true;film.controls=false;film.currentTime=0;film.play().catch(()=>{film.controls=true})});
+film.addEventListener("click",()=>{if($("veloSotto").hidden)film.paused?film.play():film.pause()});
+film.addEventListener("ended",chiudiVelo);film.addEventListener("error",chiudiVelo);
+$("veloSalta").addEventListener("click",chiudiVelo);
+$("rivedi").addEventListener("click",e=>{e.stopPropagation();if(gira)$("musica").click();velo.hidden=false;document.body.classList.add("velato");window.__velo=true;$("guarda").click()});
 $("form").addEventListener("input",aggiorna);$("form").addEventListener("change",aggiorna);$("form").addEventListener("submit",e=>{e.preventDefault();$("invia").click()});
-$("apri").addEventListener("click",e=>{e.stopPropagation();aggiorna();dlg.showModal()});$("chiudi").addEventListener("click",()=>dlg.close());
+$("apri").addEventListener("click",e=>{e.stopPropagation();riempi();aggiorna();dlg.showModal()});$("chiudi").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target==dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close()}});
-$("invia").addEventListener("click",e=>{if(!$("nome").value.trim()){e.preventDefault();$("errore").textContent="Scrivi il tuo nome, così so chi viene.";$("nome").focus();return}aggiorna();setTimeout(()=>dlg.close(),400)});
+$("invia").addEventListener("click",e=>{if(!$("nome").value.trim()){e.preventDefault();$("errore").textContent="Scrivi il tuo nome, così so chi viene.";$("nome").focus();return}aggiorna();casa.set(RICORDO,JSON.stringify(dati()));setTimeout(()=>{dlg.close();giaRisposto()},400)});
 /* musica: composta e suonata dal browser */
 let AC,uscita,eco,gira=0,passo=0,pross=0;
 const HZ=m=>440*2**((m-69)/12),GIRO=[[38,57,62,65,69],[34,58,62,65,70],[41,57,60,65,69],[36,55,60,64,67]];
@@ -403,7 +440,7 @@ addEventListener("deviceorientation",e=>{if(e.gamma!=null)mira=[cl(e.gamma/28,-1
 $("apertura").addEventListener("click",e=>{if(T<0)via(e.clientX,e.clientY);else onda={x:e.clientX,y:e.clientY,t:0}});
 $("finale").addEventListener("click",e=>{fin=t;onda={x:e.clientX,y:e.clientY,t:0}});
 addEventListener("scroll",()=>{if(scrollY>innerHeight*.12)via(innerWidth/2,innerHeight*.4)},{passive:true});
-setTimeout(()=>via(innerWidth/2,innerHeight*.42),9000);
+const parti=()=>setTimeout(()=>via(innerWidth/2,innerHeight*.42),900);if(window.__velo)addEventListener("velochiuso",parti,{once:true});else parti();
 const TB=1.5;
 function stato(){const S={t,env:.6,key:[.4+dito[0]*1.3,.6-dito[1]*.9,.8],glow:.7,ray:1,dust:1.3,dustN:fine,metals:[],texts:[],sparks:[],bloom:.17,exp:1};
   const h=innerHeight,su=scrollY/cv.clientHeight*ALT,fr=$("finale").getBoundingClientRect(),inF=fr.top<h*.75;
@@ -432,7 +469,7 @@ function stato(){const S={t,env:.6,key:[.4+dito[0]*1.3,.6-dito[1]*.9,.8],glow:.7
   }
   return S}
 let lenti=0,nn=0;
-function giro(ora){requestAnimationFrame(giro);if(document.hidden){ult=0;return}
+function giro(ora){requestAnimationFrame(giro);if(document.hidden||window.__velo){ult=0;return}
   const dt=ult?Math.min((ora-ult)/1000,.05):.016,vero=ult?ora-ult:16;ult=ora;t+=dt;if(T>=0)T+=dt;if(onda)onda.t+=dt;for(const i of[0,1])dito[i]+=(mira[i]-dito[i])*Math.min(1,dt*4);
   root.style.setProperty("--luce",(50+dito[0]*35+scrollY*.05%100)+"%");
   sc.draw(stato());
